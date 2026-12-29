@@ -1,4 +1,4 @@
-const CACHE_NAME = 'taxi-pfeiffer-v14';;;
+const CACHE_NAME = 'taxi-pfeiffer-v15';;;
 const APP_SHELL = [
   './',
   './index.html',
