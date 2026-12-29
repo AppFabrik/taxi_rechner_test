@@ -658,8 +658,10 @@
       const calculateButton=document.getElementById("calculate-button");calculateButton.disabled=true;calculateButton.textContent="Berechnung läuft…";document.querySelectorAll(".btn-route").forEach(button=>button.disabled=true);
       try{
         const result=await callTaxiApi({action:"estimate",start:start,destination:ziel,dateTime:new Date(dateTime).toISOString(),routeType:routeType,passengerCount:Number(document.getElementById("passengerCount").value||1),largeVehicleRequested:document.getElementById("largeVehicleRequested").checked,waitMinutes:Number(document.getElementById("waitMinutes").value||0),wheelchairTaxi:document.getElementById("wheelchairTaxi").checked,wheelchairStairs:Number(document.getElementById("wheelchairStairs").value||0),companyWheelchair:document.getElementById("companyWheelchair").checked});
-        const routeName=routeType==="shortest"?"Kürzeste":routeType==="eco"?"Sparsamste":"Schnellste",b=result.breakdown;let lines="";
-        if(result.largeVehicle){
+        const routeName=routeType==="shortest"?"Kürzeste":routeType==="eco"?"Sparsamste":"Schnellste",b=result.breakdown;
+        const isLargeVehicle=result.largeVehicle===true||document.getElementById("largeVehicleRequested").checked||Number(document.getElementById("passengerCount").value||1)>4;
+        let lines="";
+        if(isLargeVehicle){
           lines+='<div class="price-row"><span>Fahrgäste</span><span>'+result.passengerCount+'</span></div><div class="price-row"><span>Fahrzeug</span><span>Großraumtaxi</span></div>';
           if(result.approachKm>0)lines+='<div class="price-row"><span>Geschätzte Anfahrt ('+result.approachKm.toFixed(1)+' km)</span><span>nach Tarif</span></div>';
           lines+='<div class="price-row"><span>Fahrtstrecke</span><span>'+result.distanceKm.toFixed(1)+' km</span></div>';
@@ -681,8 +683,8 @@
                 const tariffNotice=result.tariff&&result.tariff.status!=="amtlich geprüft"?'<p class="hint" style="margin-top:8px;">Vorläufige Tarifwerte: '+(result.tariff.note||"Bitte verbindlichen Preis telefonisch erfragen.")+'</p>':"";
         const localityNotice=result.localityUnknown?'<p class="hint" style="margin-top:8px;">Anfahrtskosten wurden nicht berechnet, weil die Ortszugehörigkeit nicht eindeutig erkannt wurde.</p>':"";
         const phoneNumber=(publicSettings&&publicSettings.phone_e164)||"+493944353291";
-        const totalText=result.largeVehicle?'<a class="price-call-link" href="tel:'+phoneNumber+'">📞 Preis telefonisch anfragen</a>':"Ca. "+euro(b.totalFare),hintText=result.largeVehicle?"Für Großraumfahrten nennen wir Ihnen den verbindlichen Preis gern telefonisch.":"Geschätzter Fahrpreis einschließlich angegebener Wartezeit";
-        resultsDiv.innerHTML='<h3>Fahrtübersicht ('+routeName+')</h3><div class="price-grid">'+lines+'</div><div class="result-total-box">'+(result.largeVehicle?totalText:'<span class="price">'+totalText+'</span>')+'<span class="hint">'+hintText+'</span>'+tariffNotice+localityNotice+(result.approachKm>0?'<p class="hint" style="margin-top:8px;">Die Anfahrt ist eine Näherung ab Betriebshof und nicht die exakte tarifliche Messung ab Ortstafel.</p>':"")+'</div>';
+        const totalText=isLargeVehicle?'<a class="price-call-link" href="tel:'+phoneNumber+'">📞 Preis telefonisch anfragen</a>':"Ca. "+euro(b.totalFare),hintText=isLargeVehicle?"Für Ihr gewünschtes Großraumtaxi ist eine telefonische Preisanfrage erforderlich. Rufen Sie uns direkt an – wir nennen Ihnen gern den verbindlichen Fahrpreis.":"Geschätzter Fahrpreis einschließlich angegebener Wartezeit";
+        resultsDiv.innerHTML='<h3>Fahrtübersicht ('+routeName+')</h3><div class="price-grid">'+lines+'</div><div class="result-total-box">'+(isLargeVehicle?totalText:'<span class="price">'+totalText+'</span>')+'<span class="hint">'+hintText+'</span>'+tariffNotice+localityNotice+(result.approachKm>0?'<p class="hint" style="margin-top:8px;">Die Anfahrt ist eine Näherung ab Betriebshof und nicht die exakte tarifliche Messung ab Ortstafel.</p>':"")+'</div>';
         saveToHistory(start,ziel);loader.style.display="none";resultsDiv.style.display="block";contactBox.style.display="block";
         if(map&&Array.isArray(result.routePoints)&&result.routePoints.length){if(routeLayer)map.removeLayer(routeLayer);routeLayer=L.polyline(result.routePoints,{color:"#3399ff",weight:5}).addTo(map);map.fitBounds(routeLayer.getBounds(),{padding:[20,20]});}
       }catch(error){loader.style.display="none";alert(error.message||"Fehler bei der Berechnung. Bitte prüfe deine Internetverbindung und versuche es erneut.");console.error(error);}
