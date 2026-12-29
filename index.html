@@ -217,7 +217,81 @@
     .legal-modal-content .tarife ul { padding-left: 0; list-style: none; }
     .footer { text-align: center; margin-top: 30px; font-size: 0.85em; color: var(--text-muted); }
     .footer a { display: inline-block; margin-top: 8px; color: var(--text-muted); text-decoration: underline; font-size: .82rem; }
-  </style>
+  
+    /* Taxi Pfeiffer – überarbeitetes, einheitliches Erscheinungsbild */
+    :root {
+      --primary-color:#075b9b;
+      --primary-hover:#064777;
+      --bg-color:#edf3f8;
+      --card-bg:#ffffff;
+      --text-main:#172b3d;
+      --text-muted:#647789;
+      --border-color:#dbe5ed;
+      --input-bg:#f7fafc;
+      --radius:20px;
+      --shadow:0 18px 48px rgba(20,54,82,.10);
+    }
+    body { background:linear-gradient(180deg,#eaf2f8 0,#f6f9fc 340px,#edf3f8 100%); color:var(--text-main); }
+    #taxirechner { max-width:760px; padding:22px 18px 34px; }
+    @media(min-width:768px) {
+      body { padding:34px 20px; }
+      #taxirechner { max-width:760px; padding:34px 38px 38px; border:1px solid rgba(255,255,255,.9); }
+    }
+    .header-section {
+      position:relative; overflow:hidden; text-align:left; margin:-22px -18px 26px;
+      padding:30px 22px 25px; border:0; color:#fff;
+      background:linear-gradient(125deg,#063b68 0%,#075b9b 58%,#1687c5 100%);
+      border-radius:0 0 24px 24px;
+    }
+    .header-section::after {
+      content:""; position:absolute; width:210px; height:210px; border:30px solid rgba(255,255,255,.08);
+      border-radius:50%; right:-70px; top:-105px; pointer-events:none;
+    }
+    .header-section::before {
+      content:"FAHRTPREIS-SCHÄTZUNG"; display:inline-block; margin-bottom:10px;
+      padding:5px 10px; border:1px solid rgba(255,255,255,.32); border-radius:99px;
+      color:#e7f5ff; font-size:.68rem; font-weight:800; letter-spacing:.12em;
+    }
+    #taxirechner .header-section h1 { color:#fff; font-size:clamp(1.55rem,5vw,2rem); line-height:1.15; letter-spacing:-.035em; margin:0 0 7px; }
+    .subheading { color:rgba(255,255,255,.84); font-size:.94rem; font-weight:500; }
+    .btn-toggle-info { border:1px solid #cfe0ed; background:#f4f9fd; color:#075b9b; border-radius:13px; padding:13px 15px; margin-bottom:22px; transition:background .2s,transform .2s; }
+    .btn-toggle-info:hover { background:#e8f3fb; transform:translateY(-1px); }
+    .form-group { margin-bottom:19px; }
+    .form-group label { color:#263f54; font-size:.91rem; font-weight:700; margin-bottom:8px; }
+    .form-group input,.form-group select { min-height:51px; padding:13px 15px; border:1px solid #d5e1ea; border-radius:13px; background:#f8fbfd; box-shadow:inset 0 1px 2px rgba(20,54,82,.025); transition:border-color .18s,box-shadow .18s,background .18s; }
+    .form-group input:focus,.form-group select:focus { border-color:#1687c5; background:#fff; box-shadow:0 0 0 4px rgba(22,135,197,.12); }
+    .btn-gps { min-width:52px; border-radius:13px; background:#edf6fc; border-color:#d5e5f0; color:#075b9b; }
+    .check-row { padding:11px 12px; background:#f4f8fb; border:1px solid #e1eaf1; border-radius:12px; }
+    .quick-select-container { padding:13px 14px 5px; background:#f5f9fc; border:1px solid #e2ebf2; border-radius:14px; }
+    .pill { padding:7px 12px; border-radius:99px; background:#fff; border-color:#d9e5ee; color:#35536b; font-weight:600; }
+    .pill:hover { background:#075b9b; color:#fff; }
+    .btn-primary { min-height:56px; margin-top:5px; border-radius:14px; background:linear-gradient(110deg,#075b9b,#087fc0); box-shadow:0 8px 18px rgba(7,91,155,.22); letter-spacing:.01em; transition:transform .18s,box-shadow .18s; }
+    .btn-primary:hover { background:linear-gradient(110deg,#064777,#076da8); transform:translateY(-1px); box-shadow:0 11px 22px rgba(7,91,155,.25); }
+    #results,#contact-box { border:1px solid #dce8f0; border-radius:18px; background:#fff; box-shadow:0 8px 24px rgba(20,54,82,.06); }
+    #results { padding:20px; }
+    #results h3 { color:#075b9b; letter-spacing:-.02em; }
+    .price-row { padding:9px 0; border-bottom:1px solid #edf1f5; }
+    .result-total-box { background:linear-gradient(135deg,#edf7fd,#f6fbff); border:1px solid #b9d9ed; border-radius:15px; }
+    .result-total-box .price { color:#075b9b; font-size:2rem; letter-spacing:-.04em; }
+    .route-selector { background:#edf3f7; border-radius:13px; }
+    .btn-route { border-radius:10px; }
+    .btn-route.active { background:#fff; color:#075b9b; box-shadow:0 2px 8px rgba(20,54,82,.10); }
+    .call-button,.whatsapp-button { min-height:51px; border-radius:13px; }
+    .call-button { background:linear-gradient(110deg,#075b9b,#087fc0); }
+    .whatsapp-button { background:#20b965; }
+    .info-button { border-radius:13px; }
+    #map { overflow:hidden; border-radius:17px; border:1px solid #dbe5ed; box-shadow:0 8px 24px rgba(20,54,82,.06); }
+    .footer { padding-top:12px; }
+    .modal-content { border:1px solid #e2eaf0; border-radius:20px; box-shadow:0 24px 70px rgba(8,31,50,.24); }
+    .modal-close { width:36px; height:36px; border-radius:50%; background:#f0f5f8; }
+    @media(max-width:480px) {
+      #taxirechner { padding-left:16px; padding-right:16px; }
+      .header-section { margin-left:-16px; margin-right:-16px; padding-left:19px; padding-right:19px; }
+      .form-group input,.form-group select { font-size:16px; }
+      #map { height:290px; }
+    }
+
+</style>
 </head>
 <body>
   <div id="taxirechner">
