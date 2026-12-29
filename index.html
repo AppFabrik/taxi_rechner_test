@@ -291,6 +291,24 @@
       #map { height:290px; }
     }
 
+
+    .wheelchair-card{margin:0 0 20px;border:1px solid #cfe0ed;border-radius:16px;background:#f5faff;overflow:hidden}
+    .wheelchair-toggle{display:flex;align-items:center;gap:12px;padding:15px;cursor:pointer;min-height:72px}
+    .wheelchair-toggle>input{width:21px;height:21px;min-width:21px;accent-color:var(--primary-color)}
+    .wheelchair-icon{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:#e1f1fb;color:#075b9b;font-size:1.55rem}
+    .wheelchair-label{display:flex;flex:1;flex-direction:column;line-height:1.35;color:#173b56}
+    .wheelchair-label small{margin-top:3px;color:#647789;font-size:.8rem;font-weight:500}
+    .wheelchair-arrow{font-size:1.25rem;color:#075b9b;transition:transform .2s}
+    .wheelchair-card.is-open .wheelchair-arrow{transform:rotate(180deg)}
+    .wheelchair-options{padding:0 15px 16px;border-top:1px solid #dceaf3}
+    .wheelchair-intro{margin:13px 0;color:#526b7e;font-size:.88rem}
+    .wheelchair-field{margin-bottom:12px}
+    .wheelchair-field small{display:block;color:var(--text-muted);margin-top:5px}
+    .wheelchair-own{margin-top:10px}
+    .wheelchair-fees{display:grid;grid-template-columns:1fr auto;gap:7px 12px;margin-top:14px;padding:12px;background:#fff;border:1px solid #e0ebf2;border-radius:11px;font-size:.82rem;color:#536b7d}
+    .wheelchair-fees strong{color:#173b56;text-align:right}
+    @media(prefers-color-scheme:dark){.wheelchair-card{background:#202d38;border-color:#3a5367}.wheelchair-icon{background:#243e52;color:#8bcfff}.wheelchair-label{color:#e5f1f8}.wheelchair-label small,.wheelchair-intro{color:#b4c3ce}.wheelchair-options{border-color:#3a5367}.wheelchair-fees{background:#26333e;border-color:#40515e;color:#c1ced8}.wheelchair-fees strong{color:#f1f6fa}}
+
 </style>
 </head>
 <body>
@@ -371,6 +389,33 @@
       </select>
       <label class="check-row" for="largeVehicleRequested"><input type="checkbox" id="largeVehicleRequested"><span>Großraumtaxi ausdrücklich wünschen (auch bei höchstens 4 Fahrgästen)</span></label>
       <small style="display:block;color:var(--text-muted);margin-top:6px;">Unsere Großraumfahrzeuge bieten Platz für bis zu 8 Fahrgäste.</small>
+    </div>
+
+
+    <div class="wheelchair-card">
+      <label class="wheelchair-toggle" for="wheelchairTaxi">
+        <input type="checkbox" id="wheelchairTaxi" aria-controls="wheelchair-options" aria-expanded="false">
+        <span class="wheelchair-icon" aria-hidden="true">♿</span>
+        <span class="wheelchair-label"><strong>Rollstuhltaxi</strong><small>Fahrt mit Rollstuhl anmelden</small></span>
+        <span class="wheelchair-arrow" aria-hidden="true">⌄</span>
+      </label>
+      <div id="wheelchair-options" class="wheelchair-options" hidden>
+        <p class="wheelchair-intro">Bitte geben Sie an, welche zusätzlichen Leistungen benötigt werden.</p>
+        <div class="form-group wheelchair-field">
+          <label for="wheelchairStairs">Wie viele Treppen müssen überwunden werden?</label>
+          <input type="number" id="wheelchairStairs" min="0" max="30" step="1" value="0" inputmode="numeric">
+          <small>10,00 € je Treppe.</small>
+        </div>
+        <label class="check-row wheelchair-own" for="companyWheelchair">
+          <input type="checkbox" id="companyWheelchair">
+          <span>Der Fahrgast benötigt einen Rollstuhl von Taxi Pfeiffer (+12,00 € einmalig).</span>
+        </label>
+        <div class="wheelchair-fees">
+          <span>Rollstuhltransport</span><strong>10,00 € einmalig</strong>
+          <span>Treppentransport</span><strong>10,00 € je Treppe</strong>
+          <span>Rollstuhl von Taxi Pfeiffer</span><strong>12,00 € einmalig</strong>
+        </div>
+      </div>
     </div>
 
     <!-- Auch hier zur Sicherheit type="button" hinzugefügt -->
@@ -582,6 +627,17 @@
         }
       }
     }
+
+    const wheelchairTaxi=document.getElementById("wheelchairTaxi");
+    const wheelchairOptions=document.getElementById("wheelchair-options");
+    wheelchairTaxi.addEventListener("change",()=>{
+      const open=wheelchairTaxi.checked;
+      wheelchairOptions.hidden=!open;
+      wheelchairTaxi.setAttribute("aria-expanded",String(open));
+      document.querySelector(".wheelchair-card").classList.toggle("is-open",open);
+      if(!open){document.getElementById("wheelchairStairs").value="0";document.getElementById("companyWheelchair").checked=false;}
+    });
+
     loadHistory();
     loadPublicConfig();
 
@@ -594,7 +650,7 @@
       resultsDiv.style.display="none";contactBox.style.display="none";loader.style.display="block";
       const calculateButton=document.getElementById("calculate-button");calculateButton.disabled=true;calculateButton.textContent="Berechnung läuft…";document.querySelectorAll(".btn-route").forEach(button=>button.disabled=true);
       try{
-        const result=await callTaxiApi({action:"estimate",start:start,destination:ziel,dateTime:new Date(dateTime).toISOString(),routeType:routeType,passengerCount:Number(document.getElementById("passengerCount").value||1),largeVehicleRequested:document.getElementById("largeVehicleRequested").checked,waitMinutes:Number(document.getElementById("waitMinutes").value||0)});
+        const result=await callTaxiApi({action:"estimate",start:start,destination:ziel,dateTime:new Date(dateTime).toISOString(),routeType:routeType,passengerCount:Number(document.getElementById("passengerCount").value||1),largeVehicleRequested:document.getElementById("largeVehicleRequested").checked,waitMinutes:Number(document.getElementById("waitMinutes").value||0),wheelchairTaxi:document.getElementById("wheelchairTaxi").checked,wheelchairStairs:Number(document.getElementById("wheelchairStairs").value||0),companyWheelchair:document.getElementById("companyWheelchair").checked});
         const routeName=routeType==="shortest"?"Kürzeste":routeType==="eco"?"Sparsamste":"Schnellste",b=result.breakdown;let lines="";
         if(result.largeVehicle){
           lines+='<div class="price-row"><span>Fahrgäste</span><span>'+result.passengerCount+'</span></div><div class="price-row"><span>Fahrzeug</span><span>Großraumtaxi</span></div>';
@@ -609,7 +665,13 @@
           if(b.surcharge>0)lines+='<div class="price-row"><span>Nacht-/Sonn- u. Feiertagszuschlag</span><span>'+euro(b.surcharge)+'</span></div>';
           if(b.waitMinutes>0)lines+='<div class="price-row"><span>Wartezeit ('+b.waitMinutes+' Min.)</span><span>'+euro(b.waitFare)+'</span></div>';
         }
-        const tariffNotice=result.tariff&&result.tariff.status!=="amtlich geprüft"?'<p class="hint" style="margin-top:8px;">Vorläufige Tarifwerte: '+(result.tariff.note||"Bitte verbindlichen Preis telefonisch erfragen.")+'</p>':"";
+
+        if(result.wheelchair&&result.wheelchair.active){
+          lines+='<div class="price-row"><span>Rollstuhltransport</span><span>'+euro(result.wheelchair.transportFee)+'</span></div>';
+          if(result.wheelchair.stairs>0)lines+='<div class="price-row"><span>Treppentransport ('+result.wheelchair.stairs+' × 10,00 €)</span><span>'+euro(result.wheelchair.stairsFee)+'</span></div>';
+          if(result.wheelchair.companyWheelchair)lines+='<div class="price-row"><span>Rollstuhl von Taxi Pfeiffer</span><span>'+euro(result.wheelchair.companyWheelchairFee)+'</span></div>';
+        }
+                const tariffNotice=result.tariff&&result.tariff.status!=="amtlich geprüft"?'<p class="hint" style="margin-top:8px;">Vorläufige Tarifwerte: '+(result.tariff.note||"Bitte verbindlichen Preis telefonisch erfragen.")+'</p>':"";
         const localityNotice=result.localityUnknown?'<p class="hint" style="margin-top:8px;">Anfahrtskosten wurden nicht berechnet, weil die Ortszugehörigkeit nicht eindeutig erkannt wurde.</p>':"";
         const totalText=result.largeVehicle?"Preis bitte anfragen":"Ca. "+euro(b.totalFare),hintText=result.largeVehicle?"Für Großraumfahrten nennen wir Ihnen den verbindlichen Preis gern telefonisch.":"Geschätzter Fahrpreis einschließlich angegebener Wartezeit";
         resultsDiv.innerHTML='<h3>Fahrtübersicht ('+routeName+')</h3><div class="price-grid">'+lines+'</div><div class="result-total-box"><span class="price" '+(result.largeVehicle?'style="font-size:1.45rem;"':"")+'>'+totalText+'</span><span class="hint">'+hintText+'</span>'+tariffNotice+localityNotice+(result.approachKm>0?'<p class="hint" style="margin-top:8px;">Die Anfahrt ist eine Näherung ab Betriebshof und nicht die exakte tarifliche Messung ab Ortstafel.</p>':"")+'</div>';
