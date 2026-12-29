@@ -212,7 +212,11 @@
 
     #map { height: 350px; margin-top: 25px; border-radius: 12px; border: 1px solid var(--border-color); z-index: 1; }
     #map.map-unavailable { height: auto; min-height: 0; padding: 12px; color: var(--text-muted); background: var(--input-bg); font-size: .9rem; }
+    .legal-modal-content { max-width: 760px; max-height: 88vh; overflow-y: auto; }
+    .legal-modal-content .info, .legal-modal-content .tarife { margin-bottom: 14px; }
+    .legal-modal-content .tarife ul { padding-left: 0; list-style: none; }
     .footer { text-align: center; margin-top: 30px; font-size: 0.85em; color: var(--text-muted); }
+    .footer a { display: inline-block; margin-top: 8px; color: var(--text-muted); text-decoration: underline; font-size: .82rem; }
   </style>
 </head>
 <body>
@@ -222,11 +226,15 @@
       <div class="subheading">Bereitgestellt von Taxi Pfeiffer Blankenburg</div>
     </div>
 
-    <button type="button" class="btn-toggle-info" id="btn-toggle-info" onclick="toggleRechtliches()">
-      <span>Rechtliches & Tarife anzeigen</span> <span>🔽</span>
+    <button type="button" class="btn-toggle-info" id="btn-toggle-info" onclick="openLegalModal()">
+      <span>Rechtliches & Tarife anzeigen</span> <span>ⓘ</span>
     </button>
 
-    <div id="rechtliches-container">
+    <div class="modal-overlay" id="legalModal" onclick="closeLegalModal(event)" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+      <div class="modal-content legal-modal-content" onclick="event.stopPropagation()">
+        <button type="button" class="modal-close" onclick="closeLegalModal()" aria-label="Fenster schließen">&times;</button>
+        <h2 id="legalModalTitle" style="margin:0 36px 18px 0;">Rechtliches & Tarife</h2>
+        <div id="rechtliches-container">
       <div class="info">
         <h2>⚠️ Wichtiger Hinweis</h2>
         <p>Die errechneten Kilometer und Preise sind nur ca.-Angaben. Bindend ist letztendlich der Preis des Taxameters. Für die Berechnung übernehmen wir <b>keine Gewährleistung!</b></p>
@@ -246,6 +254,7 @@
         <div class="anfahrt-info">
           <strong>Anfahrt zum Besteller:</strong><br>
           Sind weder die Einstiegsstelle noch das Beförderungsziel der Standort (§ 13 Abs. 3) der Taxe (Betriebshof), ist für die Anfahrt zum Besteller ein Entgelt nach dem Kilometertarif zu erheben. Die Anfahrt beginnt mit dem Passieren der Ortstafel des Standortes. Hierauf ist der Fahrgast bereits bei der Bestellung hinzuweisen.
+        </div>
         </div>
       </div>
     </div>
@@ -312,7 +321,7 @@
     </div>
 
     <div id="map"></div>
-    <div class="footer">&copy; 2026 Taxi Pfeiffer, Blankenburg</div>
+    <div class="footer">&copy; 2026 Taxi Pfeiffer, Blankenburg<br><a href="./admin.html" rel="nofollow">Zum Adminbereich</a></div>
   </div>
 
   <!-- WhatsApp Info Modal -->
@@ -393,17 +402,22 @@
       mapElement.setAttribute("role", "status");
     }
 
-    function toggleRechtliches() {
-      const container = document.getElementById('rechtliches-container');
-      const btn = document.getElementById('btn-toggle-info');
-      if (container.style.display === "none" || container.style.display === "") {
-        container.style.display = "block";
-        btn.innerHTML = "<span>Rechtliches & Tarife ausblenden</span> <span>🔼</span>";
-      } else {
-        container.style.display = "none";
-        btn.innerHTML = "<span>Rechtliches & Tarife anzeigen</span> <span>🔽</span>";
-      }
+    function openLegalModal() {
+      document.getElementById('legalModal').style.display = 'flex';
+      document.body.style.overflow = 'hidden';
     }
+    function closeLegalModal(event) {
+      if (event && event.target !== document.getElementById('legalModal')) return;
+      document.getElementById('legalModal').style.display = 'none';
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        document.getElementById('legalModal').style.display = 'none';
+        document.getElementById('waModal').style.display = 'none';
+        document.body.style.overflow = '';
+      }
+    });
 
     function openWaModal() { document.getElementById('waModal').style.display = 'flex'; }
     function closeWaModal(e) { document.getElementById('waModal').style.display = 'none'; }
