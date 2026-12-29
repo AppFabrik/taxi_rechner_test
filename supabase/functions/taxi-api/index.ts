@@ -140,6 +140,13 @@ Deno.serve(async (req: Request) => {
       const passengerCount=Math.max(1,Math.min(8,Math.floor(Number(body.passengerCount)||1)));
       const largeVehicleRequested=body.largeVehicleRequested===true;
       const waitMinutes=Math.max(0,Math.min(600,Math.floor(Number(body.waitMinutes)||0)));
+      const wheelchairTaxi=body.wheelchairTaxi===true;
+      const wheelchairStairs=wheelchairTaxi?Math.max(0,Math.min(30,Math.floor(Number(body.wheelchairStairs)||0))):0;
+      const companyWheelchair=wheelchairTaxi&&body.companyWheelchair===true;
+      const wheelchairTransportFee=wheelchairTaxi?10:0;
+      const wheelchairStairsFee=wheelchairStairs*10;
+      const companyWheelchairFee=companyWheelchair?12:0;
+      const wheelchairExtra=wheelchairTransportFee+wheelchairStairsFee+companyWheelchairFee;
       const routeType=String(body.routeType||"fastest");
       if (!start||!destination||!dateTime||!Number.isFinite(new Date(dateTime).getTime())) return json({error:"Bitte Start, Ziel und Datum vollständig angeben."},400,origin);
       const [s,z,settingsResult]=await Promise.all([
@@ -170,14 +177,15 @@ Deno.serve(async (req: Request) => {
       const tripFare=tieredFare(totalKm,settings)-approachFare;
       const surcharge=(surchargeTime?Number(settings.surcharge_base)+totalKm*Number(settings.surcharge_per_km):0);
       const base=Number(settings.base_fare);
-      const total=base+tieredFare(totalKm,settings)+surcharge+waitFare;
+      const total=base+tieredFare(totalKm,settings)+surcharge+waitFare+wheelchairExtra;
       return json({
         ok:true,routeType,passengerCount,largeVehicle:requiresLarge,
         distanceKm:trip.km,approachKm,totalKm,routePoints:trip.points,
         approachAllowed,localityUnknown,
         tariff:{status:settings.tariff_status,note:settings.tariff_note},
+        wheelchair:{active:wheelchairTaxi,transportFee:wheelchairTransportFee,stairs:wheelchairStairs,stairsFee:wheelchairStairsFee,companyWheelchair,companyWheelchairFee,totalExtra:wheelchairExtra},
         breakdown:requiresLarge?null:{
-          baseFare:base,approachFare,tripFare,surcharge,waitFare,
+          baseFare:base,approachFare,tripFare,surcharge,waitFare,wheelchairExtra,
           waitMinutes,totalFare:Math.round(total*100)/100
         }
       },200,origin);
