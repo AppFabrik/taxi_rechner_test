@@ -294,7 +294,6 @@
     }
 
 
-    .large-vehicle-call-info{margin:12px 0 4px;padding:14px;background:#fff7e8;border:1px solid #f0d39a;border-radius:13px;color:#68480d}.large-vehicle-call-info p{margin:5px 0 12px;font-size:.9rem;line-height:1.45}.large-vehicle-call-info .call-button{margin:0;text-decoration:none}.large-vehicle-call-info[hidden]{display:none}
     .wheelchair-card{margin:0 0 20px;border:1px solid #cfe0ed;border-radius:16px;background:#f5faff;overflow:hidden}
     .wheelchair-toggle{display:flex;align-items:center;gap:12px;padding:15px;cursor:pointer;min-height:72px}
     .wheelchair-toggle>input{width:21px;height:21px;min-width:21px;accent-color:var(--primary-color)}
@@ -335,7 +334,7 @@
         <p>Die errechneten Kilometer und Preise sind nur ca.-Angaben. Bindend ist letztendlich der Preis des Taxameters. Für die Berechnung übernehmen wir <b>keine Gewährleistung!</b></p>
       </div>
       <div class="tarife">
-        <h2>Tarifübersicht (PKW bis zu 4 Personen)</h2>
+        <h2>Tarifübersicht</h2>
         <ul>
           <li><span>Grundgebühr</span> <b id="tariff-base">4,70 €</b></li>
           <li><span>Kilometer 1 - 5</span> <b id="tariff-km-first">3,90 €/km</b></li>
@@ -673,7 +672,6 @@
         }
                 const tariffNotice=result.tariff&&result.tariff.status!=="amtlich geprüft"?'<p class="hint" style="margin-top:8px;">Vorläufige Tarifwerte: '+(result.tariff.note||"Bitte verbindlichen Preis telefonisch erfragen.")+'</p>':"";
         const localityNotice=result.localityUnknown?'<p class="hint" style="margin-top:8px;">Anfahrtskosten wurden nicht berechnet, weil die Ortszugehörigkeit nicht eindeutig erkannt wurde.</p>':"";
-        const phoneNumber=(publicSettings&&publicSettings.phone_e164)||"+493944353291";
         const totalText="Ca. "+euro(b.totalFare),hintText="Geschätzter Fahrpreis einschließlich angegebener Wartezeit";
         resultsDiv.innerHTML='<h3>Fahrtübersicht ('+routeName+')</h3><div class="price-grid">'+lines+'</div><div class="result-total-box">'+'<span class="price">'+totalText+'</span>'+'<span class="hint">'+hintText+'</span>'+tariffNotice+localityNotice+(result.approachKm>0?'<p class="hint" style="margin-top:8px;">Die Anfahrt ist eine Näherung ab Betriebshof und nicht die exakte tarifliche Messung ab Ortstafel.</p>':"")+'</div>';
         saveToHistory(start,ziel);loader.style.display="none";resultsDiv.style.display="block";contactBox.style.display="block";
