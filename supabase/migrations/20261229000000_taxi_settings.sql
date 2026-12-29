@@ -28,7 +28,7 @@ create table public.taxi_settings (
   surcharge_base numeric(8,2) not null default 1.00,
   surcharge_per_km numeric(8,2) not null default 0.20,
   tariff_status text not null default 'vorläufig' check (tariff_status in ('vorläufig','amtlich geprüft')),
-  tariff_note text not null default 'Kilometerstaffel gemäß Tarifstand ab 15.02.2026; Grundgebühr, Wartepreis und Zuschläge müssen noch mit der aktuellen amtlichen Lesefassung abgeglichen werden.',
+  tariff_note text not null default 'Die angezeigten Preise sind eine unverbindliche Schätzung. Maßgeblich ist der im Fahrzeug ermittelte Fahrpreis nach dem geltenden Taxitarif.',
   updated_at timestamptz not null default now(),
   updated_by uuid references auth.users(id) on delete set null
 );
