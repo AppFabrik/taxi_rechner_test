@@ -294,6 +294,7 @@
     }
 
 
+    .large-vehicle-call-info{margin:12px 0 4px;padding:14px;background:#fff7e8;border:1px solid #f0d39a;border-radius:13px;color:#68480d}.large-vehicle-call-info p{margin:5px 0 12px;font-size:.9rem;line-height:1.45}.large-vehicle-call-info .call-button{margin:0;text-decoration:none}.large-vehicle-call-info[hidden]{display:none}
     .wheelchair-card{margin:0 0 20px;border:1px solid #cfe0ed;border-radius:16px;background:#f5faff;overflow:hidden}
     .wheelchair-toggle{display:flex;align-items:center;gap:12px;padding:15px;cursor:pointer;min-height:72px}
     .wheelchair-toggle>input{width:21px;height:21px;min-width:21px;accent-color:var(--primary-color)}
@@ -395,6 +396,7 @@
         <option value="1">1 Person</option><option value="2">2 Personen</option><option value="3">3 Personen</option><option value="4" selected>4 Personen</option><option value="5">5 Personen</option><option value="6">6 Personen</option><option value="7">7 Personen</option><option value="8">8 Personen</option>
       </select>
       <label class="check-row" for="largeVehicleRequested"><input type="checkbox" id="largeVehicleRequested"><span>Großraumtaxi ausdrücklich wünschen (auch bei höchstens 4 Fahrgästen)</span></label>
+      <div id="large-vehicle-call-info" class="large-vehicle-call-info" hidden><strong>Sie möchten ein Großraumtaxi?</strong><p>Bitte fragen Sie den Fahrpreis telefonisch an. Wir beraten Sie gern und nennen Ihnen den verbindlichen Preis.</p><a id="large-vehicle-call-link" class="call-button" href="tel:+493944353291">📞 Jetzt anrufen · 03944 35 32 91</a></div>
       <small style="display:block;color:var(--text-muted);margin-top:6px;">Unsere Großraumfahrzeuge bieten Platz für bis zu 8 Fahrgäste.</small>
     </div>
 
@@ -492,7 +494,7 @@
         Object.entries(values).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.textContent=value;});
         const note=document.getElementById("tariff-note");if(note)note.textContent=s.tariff_note||"";
         const company=document.getElementById("company-name");if(company)company.textContent=s.company_name||"Taxi Pfeiffer";
-        const callButton=document.querySelector(".call-button");if(callButton){callButton.textContent="📞 Jetzt anrufen · "+s.phone_display;callButton.onclick=()=>{window.location.href="tel:"+s.phone_e164;};}
+        const callButton=document.querySelector("#contact-box .call-button");if(callButton){callButton.textContent="📞 Jetzt anrufen · "+s.phone_display;callButton.onclick=()=>{window.location.href="tel:"+s.phone_e164;};}const largeCall=document.getElementById("large-vehicle-call-link");if(largeCall){largeCall.href="tel:"+s.phone_e164;largeCall.textContent="📞 Jetzt anrufen · "+s.phone_display;}
         document.querySelectorAll(".whatsapp-button,.modal-content .btn-primary").forEach(button=>{button.onclick=()=>{window.location.href="https://wa.me/"+s.whatsapp_phone+"?text=Hallo";};});
         
       } catch(error) { console.error("Einstellungen konnten nicht geladen werden:",error); const note=document.getElementById("tariff-note");if(note)note.textContent="Tarifangaben konnten gerade nicht geladen werden."; }
@@ -634,6 +636,11 @@
         }
       }
     }
+
+    const largeVehicleCheckbox=document.getElementById("largeVehicleRequested");
+    const largeVehicleCallInfo=document.getElementById("large-vehicle-call-info");
+    const largeVehicleCallLink=document.getElementById("large-vehicle-call-link");
+    largeVehicleCheckbox.addEventListener("change",()=>{largeVehicleCallInfo.hidden=!largeVehicleCheckbox.checked;});
 
     const wheelchairTaxi=document.getElementById("wheelchairTaxi");
     const wheelchairOptions=document.getElementById("wheelchair-options");
