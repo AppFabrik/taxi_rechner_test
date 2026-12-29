@@ -176,6 +176,8 @@
     }
     .result-total-box .price { font-size: 1.8rem; font-weight: bold; color: var(--primary-color); display: block; }
     .result-total-box .hint { font-size: 0.8rem; color: var(--text-muted); }
+    .price-call-link { display:block; padding:10px 12px; border-radius:12px; background:var(--primary-color); color:#fff !important; text-decoration:none; font-size:1.15rem; line-height:1.3; box-shadow:0 5px 14px rgba(7,91,155,.18); }
+    .price-call-link:hover { background:var(--primary-hover); }
 
     #contact-box { display: none; margin-top: 25px; text-align: center; padding: 20px; background-color: var(--input-bg); border-radius: 12px; border: 1px solid var(--border-color); }
     .route-selector { display: flex; background: var(--border-color); border-radius: 10px; padding: 5px; margin-bottom: 20px; gap: 5px; }
@@ -673,8 +675,9 @@
         }
                 const tariffNotice=result.tariff&&result.tariff.status!=="amtlich geprüft"?'<p class="hint" style="margin-top:8px;">Vorläufige Tarifwerte: '+(result.tariff.note||"Bitte verbindlichen Preis telefonisch erfragen.")+'</p>':"";
         const localityNotice=result.localityUnknown?'<p class="hint" style="margin-top:8px;">Anfahrtskosten wurden nicht berechnet, weil die Ortszugehörigkeit nicht eindeutig erkannt wurde.</p>':"";
-        const totalText=result.largeVehicle?"Preis bitte anfragen":"Ca. "+euro(b.totalFare),hintText=result.largeVehicle?"Für Großraumfahrten nennen wir Ihnen den verbindlichen Preis gern telefonisch.":"Geschätzter Fahrpreis einschließlich angegebener Wartezeit";
-        resultsDiv.innerHTML='<h3>Fahrtübersicht ('+routeName+')</h3><div class="price-grid">'+lines+'</div><div class="result-total-box"><span class="price" '+(result.largeVehicle?'style="font-size:1.45rem;"':"")+'>'+totalText+'</span><span class="hint">'+hintText+'</span>'+tariffNotice+localityNotice+(result.approachKm>0?'<p class="hint" style="margin-top:8px;">Die Anfahrt ist eine Näherung ab Betriebshof und nicht die exakte tarifliche Messung ab Ortstafel.</p>':"")+'</div>';
+        const phoneNumber=(publicSettings&&publicSettings.phone_e164)||"+493944353291";
+        const totalText=result.largeVehicle?'<a class="price-call-link" href="tel:'+phoneNumber+'">📞 Preis telefonisch anfragen</a>':"Ca. "+euro(b.totalFare),hintText=result.largeVehicle?"Für Großraumfahrten nennen wir Ihnen den verbindlichen Preis gern telefonisch.":"Geschätzter Fahrpreis einschließlich angegebener Wartezeit";
+        resultsDiv.innerHTML='<h3>Fahrtübersicht ('+routeName+')</h3><div class="price-grid">'+lines+'</div><div class="result-total-box">'+(result.largeVehicle?totalText:'<span class="price">'+totalText+'</span>')+'<span class="hint">'+hintText+'</span>'+tariffNotice+localityNotice+(result.approachKm>0?'<p class="hint" style="margin-top:8px;">Die Anfahrt ist eine Näherung ab Betriebshof und nicht die exakte tarifliche Messung ab Ortstafel.</p>':"")+'</div>';
         saveToHistory(start,ziel);loader.style.display="none";resultsDiv.style.display="block";contactBox.style.display="block";
         if(map&&Array.isArray(result.routePoints)&&result.routePoints.length){if(routeLayer)map.removeLayer(routeLayer);routeLayer=L.polyline(result.routePoints,{color:"#3399ff",weight:5}).addTo(map);map.fitBounds(routeLayer.getBounds(),{padding:[20,20]});}
       }catch(error){loader.style.display="none";alert(error.message||"Fehler bei der Berechnung. Bitte prüfe deine Internetverbindung und versuche es erneut.");console.error(error);}
