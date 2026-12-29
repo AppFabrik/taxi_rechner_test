@@ -250,7 +250,7 @@
           <li><span>Zuschlag Wochentags (22-06 Uhr) & So./Feiertags <br><small>auf Grundgebühr</small></span> <b id="tariff-surcharge-base" style="text-align: right;">+ 1,00 €</b></li>
           <li><span>Zuschlag Wochentags (22-06 Uhr) & So./Feiertags <br><small>auf Kilometer</small></span> <b id="tariff-surcharge-km" style="text-align: right;">+ 0,20 €/km</b></li>
         </ul>
-        <p id="tariff-status" style="margin-top:10px;font-size:.88rem;color:var(--text-muted);">Tarifangaben vorläufig</p><p id="tariff-note" style="font-size:.88rem;color:var(--text-muted);"></p><p style="margin-top:10px;font-size:.88rem;color:var(--text-muted);">Bei mehr als 4 Fahrgästen oder ausdrücklich bestelltem Großraumtaxi gilt ein gesonderter Tarif. Der Preis wird nach vollständiger Prüfung der aktuellen Tarifordnung ergänzt.</p>
+        <p id="tariff-note" style="margin-top:10px;font-size:.88rem;color:var(--text-muted);">Die angezeigten Preise sind eine unverbindliche Schätzung. Maßgeblich ist der im Fahrzeug ermittelte Fahrpreis nach dem geltenden Taxitarif.</p><p style="margin-top:10px;font-size:.88rem;color:var(--text-muted);">Bei mehr als 4 Fahrgästen oder ausdrücklich bestelltem Großraumtaxi gilt ein gesonderter Tarif. Bitte erfragen Sie den Fahrpreis vorab telefonisch.</p>
         <div class="anfahrt-info">
           <strong>Anfahrt zum Besteller:</strong><br>
           Sind weder die Einstiegsstelle noch das Beförderungsziel der Standort (§ 13 Abs. 3) der Taxe (Betriebshof), ist für die Anfahrt zum Besteller ein Entgelt nach dem Kilometertarif zu erheben. Die Anfahrt beginnt mit dem Passieren der Ortstafel des Standortes. Hierauf ist der Fahrgast bereits bei der Bestellung hinzuweisen.
@@ -368,7 +368,7 @@
         const company=document.getElementById("company-name");if(company)company.textContent=s.company_name||"Taxi Pfeiffer";
         const callButton=document.querySelector(".call-button");if(callButton){callButton.textContent="📞 Jetzt anrufen · "+s.phone_display;callButton.onclick=()=>{window.location.href="tel:"+s.phone_e164;};}
         document.querySelectorAll(".whatsapp-button,.modal-content .btn-primary").forEach(button=>{button.onclick=()=>{window.location.href="https://wa.me/"+s.whatsapp_phone+"?text=Hallo";};});
-        const status=document.getElementById("tariff-status");if(status)status.textContent=s.tariff_status==="amtlich geprüft"?"Tarifstand amtlich geprüft":"Tarifangaben vorläufig – bitte Hinweis beachten";
+        
       } catch(error) { console.error("Einstellungen konnten nicht geladen werden:",error); const note=document.getElementById("tariff-note");if(note)note.textContent="Tarifangaben konnten gerade nicht geladen werden."; }
     }
     let currentRouteType = 'fastest';
